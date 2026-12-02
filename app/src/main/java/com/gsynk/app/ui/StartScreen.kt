@@ -1498,7 +1498,7 @@ fun MetroAppShell(
                         Row(
                             Modifier
                                 .fillMaxSize()
-                                .padding(horizontal = 8.dp),
+                                .padding(horizontal = 16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             GrealControlOrb(
@@ -1556,6 +1556,8 @@ fun MetroAppShell(
                         Modifier
                             .weight(1f)
                             .fillMaxWidth()
+                            .windowInsetsPadding(WindowInsets.systemBars)
+                            .padding(horizontal = 16.dp, bottom = 12.dp)
                     ) {
                         content()
                     }
