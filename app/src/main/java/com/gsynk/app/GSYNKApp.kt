@@ -8,8 +8,8 @@ import com.gsynk.app.core.AppLog
 /**
  * GSYNK — мультитул: расписание яркости и громкости, шифры и анонимность,
  * Grape Link по NFC, модели GSYNK-AI с вашего ПК, сцены, мини-игры и хакерский набор
- * инструментов. Все данные хранятся на устройстве; интернет нужен только для
- * проверки обновлений.
+ * инструментов. Локальные данные хранятся на устройстве; интернет нужен только для
+ * проверки обновлений и публичной живой ленты новостей.
  */
 class GSYNKApp : Application() {
 
@@ -31,9 +31,11 @@ class GSYNKApp : Application() {
             name = "gsynk-update-cleanup"
             start()
         }
-        // Фоновая проверка обновлений: система будит приложение раз в полчаса,
-        // чтобы новая версия находила телефон даже с закрытым приложением.
+        // Фоновая проверка обновлений и живой ленты: система будит приложение,
+        // чтобы новое находило телефон даже с закрытым приложением.
         com.gsynk.app.core.UpdateJobs.schedule(this)
+        com.gsynk.app.core.PulseJobs.schedule(this)
+        com.gsynk.app.core.PulseJobs.refreshIfStale(this)
     }
 
     private fun createChannels() {
@@ -66,10 +68,25 @@ class GSYNKApp : Application() {
                 setSound(null, null)
             }
         )
+
+        // Новые материалы живой ленты: не чаще одного уведомления в день.
+        nm.createNotificationChannel(
+            NotificationChannel(
+                CHANNEL_PULSE,
+                getString(R.string.notif_channel_pulse),
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = getString(R.string.notif_channel_pulse_desc)
+                setShowBadge(true)
+                enableVibration(false)
+                setSound(null, null)
+            }
+        )
     }
 
     companion object {
         const val CHANNEL_APPLY = "gsynk_apply"
         const val CHANNEL_UPDATES = "gsynk_updates"
+        const val CHANNEL_PULSE = "gsynk_pulse"
     }
 }

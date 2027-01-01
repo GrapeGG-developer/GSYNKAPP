@@ -219,7 +219,8 @@ object Catalog {
         Entry("ganonym", "ganonym", "компактный пакет без метаданных", Group.ANON, Gioui.Size.WIDE, 18, SHIELD, "page:ganonym", 99, fresh = false, words = listOf("ga1", "анонимный шифр", "компактный", "метаданные")),
 
         // ——— система ———
-        Entry("news", "новости 6.2.0 EXP", "GREAL 3D вернулся: приложения-кружочки, расписание уехало в GAUTO", Group.SYSTEM, Gioui.Size.WIDE, 3, TIME, "page:news", 99, fresh = true, words = listOf("новости", "обновление", "релиз", "6.2.0", "exp", "greal", "3d", "кружочки", "сферы", "плитки", "приложения", "антистресс", "бесконечность", "gauto", "расписание", "портрет", "gsynk-ai", "ии", "модели")),
+        Entry("live", "GSYNK живёт", "мир · Россия · технологии · космос · события часа", Group.SYSTEM, Gioui.Size.WIDE, 0, BOLT, "page:live", 100, fresh = true, words = listOf("онлайн", "live", "новости", "мир", "россия", "технологии", "космос", "nasa", "rss", "события", "автообновление", "уведомления")),
+        Entry("news", "новости 6.3.0", "живая лента, события и исправления GSYNK", Group.SYSTEM, Gioui.Size.WIDE, 3, TIME, "page:news", 99, fresh = true, words = listOf("новости", "обновление", "релиз", "6.3.0", "greal", "3d", "кружочки", "сферы", "плитки", "приложения", "антистресс", "бесконечность", "gauto", "расписание", "портрет", "gsynk-ai", "ии", "модели")),
         Entry("settings", "настройки", "автопилот, обновления и доступы", Group.SYSTEM, Gioui.Size.MEDIUM, 4, TUNE, "panel:settings", 98, fresh = true, words = listOf("настройки", "параметры", "доступы", "кастомизация")),
         Entry("quick", "быстрые переключатели", "фонарик, тишина, сирена", Group.SYSTEM, Gioui.Size.MEDIUM, 5, BOLT, "tool:quick", 87, fresh = true, words = listOf("фонарик", "не беспокоить", "сирена", "вибрация")),
         Entry("permissions", "разрешения", "всё, что нужно приложению", Group.SYSTEM, Gioui.Size.SMALL, 9, SHIELD, "panel:settings", 70, words = listOf("права", "доступ")),

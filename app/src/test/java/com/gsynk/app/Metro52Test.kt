@@ -289,6 +289,6 @@ class Metro52Test {
         val settings = File(ui, "SettingsScreen.kt").readText()
         assertFalse(settings.contains("ModalBottomSheet"))
         assertFalse(settings.contains("Мультитул"))
-        assertEquals("6.2.0", ReleaseNews.VERSION)
+        assertEquals("6.3.0", ReleaseNews.VERSION)
     }
 }

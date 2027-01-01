@@ -7,4 +7,6 @@
     <string name="nfc_hce_description">GSYNK: передача данных касанием</string>
     <string name="notif_channel_updates">Обновления GSYNK</string>
     <string name="notif_channel_updates_desc">Сообщение о новой версии приложения</string>
+    <string name="notif_channel_pulse">GSYNK живёт</string>
+    <string name="notif_channel_pulse_desc">Новые материалы живой ленты новостей и событий</string>
 </resources>

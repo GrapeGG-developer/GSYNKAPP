@@ -413,7 +413,7 @@ fun SurpriseScreen(onBack: () -> Unit) {
 
 val GiouiPageIds: List<String> = listOf(
     "greal", "antistress", "everyday", "easter", "surprise", "gsai", "bench",
-    "echo", "eyes", "pulse", "news",
+    "echo", "eyes", "pulse", "news", "live",
     // Шифраторы — один экран, разные стартовые пресеты.
     "ciphers", "cipherlock", "ciphergrape", "cipherauto", "cipherpig",
     "cipherbytecode", "cipherasm", "ciphercpu", "gstls", "ciphersmart", "cipherbase58", "ciphercats",
@@ -448,6 +448,7 @@ fun GiouiPage(id: String, vm: MainViewModel, onBack: () -> Unit): Boolean {
         "ciphercats" -> { CipherScreen(onBack, initialCipher = "cats"); return true }
         "gstls" -> { CipherScreen(onBack, initialCipher = "gstls"); return true }
         "news" -> { NewsScreen(onBack); return true }
+        "live" -> { LivePulseScreen(onBack); return true }
         "anonymity" -> { AnonymityScreen(onBack, initialMode = "persona"); return true }
         "nickgen" -> { AnonymityScreen(onBack, initialMode = "nick"); return true }
         "avatarlab" -> { AnonymityScreen(onBack, initialMode = "avatar"); return true }

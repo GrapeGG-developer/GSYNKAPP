@@ -124,7 +124,8 @@ object UpdateJobs {
         val auto = prefs.getBoolean(KEY_AUTO, true)
         if (!auto) return true
 
-        val result = UpdateChecker.check(context, repo, Keys.REPORT_TOKEN)
+        // Публичные релизы читаются без вшитого секрета; ETag экономит лимит API.
+        val result = UpdateChecker.check(context, repo, "")
         if (!result.ok) {
             AppLog.event("Обновление", "фоновая проверка не удалась: " + result.message)
             return false

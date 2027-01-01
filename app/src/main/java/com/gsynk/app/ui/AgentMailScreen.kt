@@ -52,7 +52,7 @@ import kotlinx.coroutines.withContext
  * приложение пишет туда и подтягивает ответы само, как только они появляются.
  */
 @Composable
-fun AgentMailScreen(onBack: () -> Unit) {
+fun AgentMailScreen(onBack: () -> Unit, token: String = "") {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var messages by remember { mutableStateOf(AgentMail.cached(context)) }
@@ -65,7 +65,12 @@ fun AgentMailScreen(onBack: () -> Unit) {
         if (busy) return
         busy = true
         scope.launch {
-            val result = withContext(Dispatchers.IO) { AgentMail.pull(context) }
+            if (token.isBlank()) {
+                status = "Для записи укажи свой токен GitHub в диагностике"
+                busy = false
+                return@launch
+            }
+            val result = withContext(Dispatchers.IO) { AgentMail.pull(context, token = token) }
             messages = result.messages
             issue = result.issue
             if (result.ok) AgentMail.markSeen(context, AgentMail.lastId(result.messages))
@@ -105,7 +110,7 @@ fun AgentMailScreen(onBack: () -> Unit) {
                 color = GrapePink,
                 fontSize = Gioui.Type.caption
             )
-            if (Keys.ready() && AgentMail.cached(context).isEmpty()) {
+            if (token.isNotBlank() && AgentMail.cached(context).isEmpty()) {
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = "Чего не хватает? Что сломалось? Что добавить? Пиши своими словами — " +
@@ -221,12 +226,12 @@ fun AgentMailScreen(onBack: () -> Unit) {
         Spacer(Modifier.height(8.dp))
         PrimaryButton(
             text = if (busy) "жду связи…" else "отправить",
-            enabled = input.isNotBlank() && !busy,
+            enabled = input.isNotBlank() && !busy && token.isNotBlank(),
             onClick = {
                 val text = input
                 busy = true
                 scope.launch {
-                    val result = withContext(Dispatchers.IO) { AgentMail.send(context, text) }
+                    val result = withContext(Dispatchers.IO) { AgentMail.send(context, text, token = token) }
                     status = result.second
                     if (result.first) input = ""
                     messages = AgentMail.cached(context)

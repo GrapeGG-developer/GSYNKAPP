@@ -306,7 +306,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         /**
          * Круг автопроверки: раз в минуту.
          *
-         * Так стало можно после V4p2: запрос идёт с вшитым токеном (лимит GitHub —
+         * Так стало можно после V4p2: запрос идёт с пользовательским токеном, если он задан (лимит GitHub —
          * 5000 обращений в час вместо 60) и с меткой ETag, поэтому ответ
          * «ничего не изменилось» лимит не тратит вообще. Раньше без токена запросы
          * тихо отбивались кодом 403 — из-за этого обновления и «приходили неохотно».
@@ -548,8 +548,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      * что и обновления, — 30 обращений в час против лимита GitHub в 60.
      */
     fun checkAgentMail(silent: Boolean = false) = viewModelScope.launch {
-        if (!Keys.ready()) return@launch
-        val result = withContext(Dispatchers.IO) { AgentMail.pull(app()) }
+        val current = repository.currentSettings()
+        if (current.reportToken.isBlank()) {
+            if (!silent) _message.value = "Для переписки укажи свой токен GitHub в диагностике"
+            return@launch
+        }
+        val result = withContext(Dispatchers.IO) {
+            AgentMail.pull(app(), token = current.reportToken)
+        }
         val fresh = AgentMail.unseen(result.messages, AgentMail.lastSeen(app()))
         val before = _agentUnseen.value
         _agentUnseen.value = fresh
@@ -591,9 +597,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     /**
-     * Проверка обновлений. Идёт с вшитым токеном (иначе GitHub пускает только 60 запросов
-     * в час на всех за общим адресом оператора и отвечает 403) и с меткой ETag, поэтому
-     * повторные ответы «ничего не изменилось» лимит не тратят вообще.
+     * Проверка обновлений. Публичные релизы читаются без вшитого секрета, а метка
+     * ETag позволяет повторным ответам «ничего не изменилось» не расходовать лимит.
      */
     fun checkUpdate(silent: Boolean = false, force: Boolean = false) {
         if (_updateChecking.value) return
@@ -608,7 +613,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         if (force) postponedUntil = 0L
         _updateChecking.value = true
-        val token = current.reportToken.ifBlank { Keys.REPORT_TOKEN }
+        // Публичное чтение релизов не требует секрета; свой токен используется лишь
+        // если человек сам вписал его в диагностике.
+        val token = current.reportToken
         val result = withContext(Dispatchers.IO) { UpdateChecker.check(app(), repo, token) }
         _updateChecking.value = false
         _update.value = result
@@ -917,9 +924,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
      */
     fun reportRepo(): String = Keys.REPO
 
-    /** Токен для отчётов: вшитый в приложение или вписанный вручную. */
-    fun reportToken(current: AppSettings): String =
-        current.reportToken.ifBlank { Keys.REPORT_TOKEN }
+    /** Токен для записи: только тот, который пользователь вписал на телефоне. */
+    fun reportToken(current: AppSettings): String = current.reportToken
 
     fun setReportEnabled(enabled: Boolean) = viewModelScope.launch {
         guarded {

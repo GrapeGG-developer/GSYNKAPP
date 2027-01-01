@@ -77,13 +77,13 @@ class GrealRestoreTest {
 
     @Test
     fun versionNewsAndRoutesAreConsistent() {
-        assertEquals("6.2.0", ReleaseNews.VERSION)
+        assertEquals("6.3.0", ReleaseNews.VERSION)
         val news = File("src/main/java/com/gsynk/app/core/ReleaseNews.kt").readText()
         assertTrue(news.contains("greal-3d-return"))
         assertTrue(news.contains("расписание уехало в GAUTO"))
         val build = File("build.gradle.kts").readText()
-        assertTrue(build.contains("versionCode = 40"))
-        assertTrue(build.contains("versionName = \"6.2.0\""))
+        assertTrue(build.contains("versionCode = 41"))
+        assertTrue(build.contains("versionName = \"6.3.0\""))
         assertTrue(GiouiPageIds.contains("greal"))
         assertTrue(GiouiPageIds.contains("antistress"))
         assertTrue(Catalog.ALL.size >= 100)

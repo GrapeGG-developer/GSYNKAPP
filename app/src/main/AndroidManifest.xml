@@ -173,6 +173,11 @@
             android:name=".core.UpdateJobService"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Живая лента новостей и событий: JobScheduler переживает перезагрузку. -->
+        <service
+            android:name=".core.PulseJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
 
     </application>
 

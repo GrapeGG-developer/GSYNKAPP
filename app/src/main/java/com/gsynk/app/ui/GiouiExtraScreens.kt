@@ -239,8 +239,9 @@ val PhaseIds: List<String> = Phases.ALL.map { it.id }
 /** Разбор дополнительных страниц GIOUI: та же схема, что у GiouiPage — «сделал и вернул true». */
 @Composable
 fun GiouiExtraPage(id: String, vm: MainViewModel, onBack: () -> Unit): Boolean {
+    val settings by vm.settings.collectAsStateWithLifecycle()
     when (id) {
-        "agent" -> { AgentMailScreen(onBack); return true }
+        "agent" -> { AgentMailScreen(onBack, token = settings.reportToken); return true }
         "cpu" -> { PhaseCpuScreen(onBack); return true }
         "battery" -> { PhaseBatteryScreen(onBack); return true }
         "display" -> { PhaseDisplayScreen(onBack); return true }

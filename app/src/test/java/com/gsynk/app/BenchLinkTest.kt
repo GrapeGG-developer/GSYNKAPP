@@ -173,12 +173,12 @@ class BenchLinkTest {
         }
     }
 
-    // ————— вшитые ключи —————
+    // ————— публичный репозиторий, без вшитых секретов —————
 
     @Test
-    fun tokenIsReadyWithoutUserInput() {
-        assertTrue(Keys.ready())
-        assertTrue(Keys.REPORT_TOKEN.length > 20)
+    fun noEmbeddedToken() {
+        assertFalse(Keys.ready())
+        assertEquals("", Keys.REPORT_TOKEN)
     }
 
     @Test
@@ -190,24 +190,18 @@ class BenchLinkTest {
 
     @Test
     fun tokenIsMaskedInInterface() {
-        val masked = Keys.masked(Keys.REPORT_TOKEN)
+        val userToken = "1234567890abcdef"
+        val masked = Keys.masked(userToken)
         assertTrue(masked.contains("…"))
-        assertTrue(masked.contains(Keys.REPORT_TOKEN.length.toString()))
-        assertFalse(masked.contains(Keys.REPORT_TOKEN))
+        assertTrue(masked.contains(userToken.length.toString()))
+        assertFalse(masked.contains(userToken))
         assertEquals("не задан", Keys.masked("коротко"))
     }
 
     @Test
-    fun tokenIsNotStoredInASingleLine() {
-        // Ради защиты от сканера GitHub токен разбит на четыре части:
-        // в исходнике не должно быть строки, которая целиком его содержит.
+    fun keySourceContainsNoCredential() {
         val source = java.io.File("src/main/java/com/gsynk/app/core/Keys.kt").readText()
-        source.lineSequence().forEach { line ->
-            assertFalse(
-                "токен лежит в одну строку: " + line,
-                line.contains(Keys.REPORT_TOKEN)
-            )
-        }
+        assertFalse(source.contains("ghp_"))
     }
 
     // ————— радар BLE —————

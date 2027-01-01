@@ -107,10 +107,10 @@ class GrealInfiniteTest {
         assertTrue("страница не зарегистрирована", GiouiPageIds.contains("antistress"))
         val router = File("src/main/java/com/gsynk/app/ui/GiouiScreens.kt").readText()
         assertTrue("роутер не открывает антистресс", router.contains("\"antistress\" -> {"))
-        assertEquals("6.2.0", ReleaseNews.VERSION)
+        assertEquals("6.3.0", ReleaseNews.VERSION)
         val build = File("build.gradle.kts").readText()
-        assertTrue(build.contains("versionCode = 40"))
-        assertTrue(build.contains("versionName = \"6.2.0\""))
+        assertTrue(build.contains("versionCode = 41"))
+        assertTrue(build.contains("versionName = \"6.3.0\""))
     }
 
     @Test

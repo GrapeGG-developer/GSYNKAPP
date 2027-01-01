@@ -1556,8 +1556,10 @@ fun MetroAppShell(
                         Modifier
                             .weight(1f)
                             .fillMaxWidth()
-                            .windowInsetsPadding(WindowInsets.systemBars)
-                            .padding(horizontal = 16.dp, bottom = 12.dp)
+                            .windowInsetsPadding(WindowInsets.statusBars)
+                            .windowInsetsPadding(WindowInsets.navigationBars)
+                            .padding(horizontal = 16.dp)
+                            .padding(bottom = 12.dp)
                     ) {
                         content()
                     }

@@ -370,6 +370,7 @@ fun MainScreen(vm: MainViewModel) {
             "panel:scenes" -> return "сцены сейчас"
             "panel:update", "flag:update" -> return "обновление"
             "page:news" -> return "новости"
+            "page:live" -> return "GSYNK живёт"
             "page:antistress" -> return "антистресс GREAL"
         }
         Catalog.ALL.firstOrNull { it.route == route }?.let { return it.title }
@@ -484,6 +485,11 @@ fun MainScreen(vm: MainViewModel) {
         "ganonym" -> listOf("без автора · устройства · времени", "сжатие и ступени размера", "PBKDF2 + AES-256-GCM")
         "anonymity", "nickgen", "avatarlab", "tracecheck" -> listOf(entry.subtitle, "всё локально на телефоне", "персона из текстового зерна")
         "news" -> ReleaseNews.items.map { it.title }
+        "live" -> listOf(
+            "мир · Россия · технологии · космос",
+            "событие часа меняется само",
+            "фоновая лента и offline кэш"
+        )
         "update" -> listOf(
             if (hasUpdate) "новая версия доступна" else "обновлений сейчас нет",
             updateStatus.ifBlank { "проверка через GitHub" }
